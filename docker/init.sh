@@ -21,7 +21,7 @@ fi
 
 #
 # Uses Environment to Create App
-# /opt/openthc/pos/docker/init.php
+/opt/openthc/pos/docker/init.php
 
 php -l /opt/openthc/pos/etc/config.php
 
@@ -38,6 +38,8 @@ done
 
 
 # Start PHP
+# have to remove this so the is no warning from the "start" command
+rm -fr /run/php
 /etc/init.d/php7.4-fpm start
 
 # Start Caddy

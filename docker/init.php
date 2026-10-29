@@ -11,12 +11,8 @@ $d = dirname(__DIR__);
 require_once("$d/boot.php");
 // require_once("$d/vendor/openthc/common/lib/docker.php");
 
-// Wait for Database
-$dsn = getenv('OPENTHC_DSN_MAIN');
-$dbc_main = _spin_wait_for_sql($dsn);
-
-$dsn = getenv('OPENTHC_DSN_AUTH');
-$dbc_auth = _spin_wait_for_sql($dsn);
+$dbc_main = new \Edoceo\Radix\DB\SQL(getenv('OPENTHC_DSN_MAIN'));
+$dbc_auth = new \Edoceo\Radix\DB\SQL(getenv('OPENTHC_DSN_AUTH'));
 
 _upsert_this_service($dbc_main, $dbc_auth);
 
@@ -80,15 +76,21 @@ function _init_config()
 			'public' => getenv('OPENTHC_PUB_PUBLIC'),
 		],
 		'sso' => [
-			'id' => getenv('OPENTHC_SSO_ID'),
 			'origin' => getenv('OPENTHC_SSO_ORIGIN'),
 			'public' => getenv('OPENTHC_SSO_PUBLIC'),
+			'scope' => 'contact company license profile cre pos',
+			// @deprecated should be hanging off the 'pos' config
 			'client-id' => getenv('OPENTHC_POS_ID'),
 			'client-pk' => getenv('OPENTHC_POS_PUBLIC'),
 			'client-sk' => getenv('OPENTHC_POS_SECRET'),
 		]
 	];
 
+	// Config File v2
+	$cfg_file = sprintf('%s/etc/config.yaml', dirname(__DIR__));
+	yaml_emit_file($cfg_file, $cfg);
+
+	// Config File v1
 	$cfg_data = var_export($cfg, true);
 	$cfg_text = sprintf("<?php\n// Generated File\n\nreturn %s;\n", $cfg_data);
 	$cfg_file = sprintf('%s/etc/config.php', dirname(__DIR__));
@@ -119,41 +121,4 @@ function _upsert_this_service($dbc_main, $dbc_auth)
 	SQL;
 	$dbc_auth->query($sql, $arg);
 
-}
-
-
-/**
- *
- */
-function _spin_wait_for_sql(string $dsn)
-{
-
-	$try = 0;
-
-	do {
-
-		$try++;
-
-		try {
-			// echo "SQL Connection: Checking\n";
-
-			$ret = new \Edoceo\Radix\DB\SQL($dsn);
-
-			return $ret;
-
-		} catch (Exception $e) {
-			// Ignore
-			// echo "SQL Connection: ";
-			// echo $e->getMessage();
-			// echo "\n";
-			// var_dump($e);
-		}
-
-		sleep(4);
-
-	} while ($try < 16);
-
-	throw new \Exception('Failed to connect to database');
-
-	exit(1);
 }
