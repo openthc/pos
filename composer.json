@@ -11,8 +11,8 @@
 		}
 	},
 	"require": {
-		"openthc/common": "dev-main",
-		"openthc/cre-adapter": "dev-main",
+		"openthc/common": "dev-debian-13",
+		"openthc/cre-adapter": "dev-debian-13",
 		"pear/net_smtp": "1.10.0",
 		"tuupola/base32": "2.0.1",
 		"tecnickcom/tcpdf": "6.11.3"
@@ -21,6 +21,6 @@
 		"php-webdriver/webdriver": "1.16.0",
 		"phpmd/phpmd": "2.15.0",
 		"phpstan/phpstan": "2.1.54",
-		"phpunit/phpunit": "9.6.33"
+		"phpunit/phpunit": "12.5.8"
 	}
 }
