@@ -1,7 +1,7 @@
 #!/usr/bin/env php
 <?php
 /**
- * OpenTHC Docker POS Application Init
+ * OpenTHC Docker Service Init
  */
 
 _init_config();
@@ -9,8 +9,8 @@ _init_config();
 // Bootstrap OpenTHC Service
 $d = dirname(__DIR__);
 require_once("$d/boot.php");
-// require_once("$d/vendor/openthc/common/lib/docker.php");
 
+// Connect Database
 $dbc_main = new \Edoceo\Radix\DB\SQL(getenv('OPENTHC_DSN_MAIN'));
 $dbc_auth = new \Edoceo\Radix\DB\SQL(getenv('OPENTHC_DSN_AUTH'));
 
@@ -44,7 +44,16 @@ function _init_config()
 
 	// Redis
 	$cfg['redis'] = [
-		'hostname' => 'rdb',
+		'hostname' => getenv('OPENTHC_REDIS_HOSTNAME'),
+		'origin' => getenv('OPENTHC_REDIS_ORIGIN'),
+	];
+
+	// Statsd
+	$cfg['statsd'] = [
+		'hostname' => getenv('OPENTHC_STATSD_HOSTNAME'),
+		'origin' => getenv('OPENTHC_STATSD_ORIGIN'),
+		'host' => getenv('OPENTHC_STATSD_HOST'),
+		'port' => getenv('OPENTHC_STATSD_PORT'),
 	];
 
 	// OpenTHC Services
@@ -80,9 +89,9 @@ function _init_config()
 			'public' => getenv('OPENTHC_SSO_PUBLIC'),
 			'scope' => 'contact company license profile cre pos',
 			// @deprecated should be hanging off the 'pos' config
-			'client-id' => getenv('OPENTHC_POS_ID'),
-			'client-pk' => getenv('OPENTHC_POS_PUBLIC'),
-			'client-sk' => getenv('OPENTHC_POS_SECRET'),
+			'oauth-client-id' => getenv('OPENTHC_POS_ID'),
+			'oauth-client-pk' => getenv('OPENTHC_POS_PUBLIC'),
+			'oauth-client-sk' => getenv('OPENTHC_POS_SECRET'),
 		]
 	];
 

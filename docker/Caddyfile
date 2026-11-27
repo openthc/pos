@@ -1,5 +1,5 @@
 #
-# OpenTHC POS Docker Caddyfile
+# OpenTHC Docker Caddyfile
 #
 
 {
@@ -40,27 +40,43 @@ http:// {
 	import common404
 	file_server
 
-	# Static only for /output
-	handle_path /output/* {
-			root * /opt/openthc/pos/webroot/output/
+	# Headers
+	header {
+		referrer-policy "same-origin"
+		x-content-type-options "nosniff"
+		x-frame-options "deny"
+		x-xss-protection "1; mode=block"
 	}
 
-	# Static only for /vendor
-	handle_path /vendor/* {
-			root * /opt/openthc/pos/webroot/vendor/
-			# import common404
-			# file_server
+	# Static Paths
+	@static_paths {
+		path /favicon.ico /css/* /img/* /js/* /output/* /pub/* /vendor/*
+	}
+	handle @static_paths {
+		file_server
 	}
 
 	# PHP Everything Else
-	handle_path /* {
-			php_fastcgi unix//run/php/php7.4-fpm.sock {
-					try_files {path} {path}/index.php /main.php
-			}
+	handle {
+		php_fastcgi unix//run/php/php8.4-fpm.sock {
+			env UNIQUE_ID {http.request.uuid}
+			try_files {path} {path}/index.php /main.php
+		}
 	}
 
+	# Pretty Error Pages
 	handle_errors {
-			respond "{err.status_code} {err.status_text}"
-	}
 
+		root * /var/www/error-pages
+
+		@pretty_page file /{err.status_code}.html
+		handle @pretty_page {
+			rewrite * {file_match.relative}
+			file_server
+		}
+
+		handle {
+			respond "{err.status_code} {err.status_text}" {err.status_code}
+		}
+	}
 }

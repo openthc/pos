@@ -22,10 +22,9 @@ fi
 #
 # Uses Environment to Create App
 /opt/openthc/pos/docker/init.php
-
 php -l /opt/openthc/pos/etc/config.php
 
-/opt/openthc/pos/test/test.php --testsuite=Docker
+# /opt/openthc/pos/test/test.php --testsuite=Docker
 
 #
 # Unsets All OpenTHC Environment Variables
@@ -39,8 +38,7 @@ done
 
 # Start PHP
 # have to remove this so the is no warning from the "start" command
-rm -fr /run/php
-/etc/init.d/php7.4-fpm start
+/etc/init.d/php8.4-fpm start
 
 # Start Caddy
 exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile

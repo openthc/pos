@@ -3,7 +3,7 @@
 # OpenTHC POS Docker Image
 #
 
-FROM openthc/web:latest
+FROM openthc/web:debian-13
 
 #
 # Environment
@@ -17,9 +17,8 @@ RUN /opt/openthc/pos/make.sh
 
 #
 # Configure
-COPY ./docker/apache2.conf  /etc/apache2/sites-enabled/000-default.conf
 COPY ./docker/Caddyfile     /etc/caddy/Caddyfile
-COPY ./docker/xdebug.ini    /etc/php/7.4/mods-available/xdebug.ini
+COPY ./docker/xdebug.ini    /etc/php/8.4/mods-available/xdebug.ini
 COPY ./docker/init.sh       /init.sh
 COPY ./docker/init.php      /opt/openthc/pos/docker/init.php
 
