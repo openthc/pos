@@ -50,10 +50,7 @@ function _init_config()
 
 	// Statsd
 	$cfg['statsd'] = [
-		'hostname' => getenv('OPENTHC_STATSD_HOSTNAME'),
 		'origin' => getenv('OPENTHC_STATSD_ORIGIN'),
-		'host' => getenv('OPENTHC_STATSD_HOST'),
-		'port' => getenv('OPENTHC_STATSD_PORT'),
 	];
 
 	// OpenTHC Services
