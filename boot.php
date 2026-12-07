@@ -5,13 +5,15 @@
  * SPDX-License-Identifier: MIT
  */
 
+declare(strict_types=1);
+
 define('APP_ROOT', __DIR__);
 define('APP_BUILD', '420.26.160');
 define('APP_VERSION', '420.26.160');
 
 openlog('openthc-pos', LOG_ODELAY|LOG_PID, LOG_LOCAL0);
 
-error_reporting(E_ALL & ~ E_NOTICE);
+error_reporting(E_ALL & ~E_NOTICE & ~E_WARNING & ~E_DEPRECATED);
 
 // Composer
 require_once(APP_ROOT . '/vendor/autoload.php');
