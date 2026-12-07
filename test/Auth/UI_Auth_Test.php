@@ -13,6 +13,10 @@ class UI_Auth_Test extends \OpenTHC\POS\Test\BaseBrowser
 
 	function test_sign_in()
 	{
+		if (empty(self::$wd)) {
+			$this->markTestSkipped();
+		}
+
 		// Nav to TEST_ORIGIN /auth/open
 		self::$wd->get(getenv('OPENTHC_TEST_ORIGIN') . '/auth/open');
 

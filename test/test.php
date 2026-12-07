@@ -85,6 +85,8 @@ foreach ($cfg_file_list as $f) {
 if ( ! empty($cli_args['--filter'])) {
 	$cfg['--filter'] = $cli_args['--filter'];
 }
+// More Information
+$cfg['--display-deprecations'] = '';
 $tc = new \OpenTHC\Test\Facade\PHPUnit($cfg);
 $res = $tc->execute();
 

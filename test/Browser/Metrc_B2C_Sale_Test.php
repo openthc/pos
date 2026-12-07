@@ -28,7 +28,7 @@ class Metrc_B2C_Sale_Test extends \OpenTHC\POS\Test\BaseBrowser
 
 		$this->assertTextNotExists('Inventory Lots need to be present and priced for the POS to operate [CPH-020]');
 
-		// Click data-contact-id="010DEM0XXXC0NTACT0TEST0000"
+		// Pick Contact by ID
 		$this->findElement(WebDriverBy::cssSelector(sprintf('[data-contact-id="%s"]', getenv('OPENTHC_TEST_CONTACT_ID'))))->click();
 
 		// Pin Pad

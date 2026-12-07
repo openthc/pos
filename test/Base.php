@@ -12,7 +12,7 @@ class Base extends \OpenTHC\Test\Base {
 
 	function setup() : void
 	{
-		$this->client = $this->getGuzzleClient([
+		$this->ghc = $this->getGuzzleClient([
 			'base_uri' => getenv('OPENTHC_TEST_ORIGIN')
 		]);
 	}

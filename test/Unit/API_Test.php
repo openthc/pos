@@ -33,7 +33,7 @@ class API_Test extends \OpenTHC\POS\Test\Base
 				'created_at' => '',
 			]
 		];
-		$res = $this->client->post('/api/v2018/b2c', $arg);
+		$res = $this->ghc->post('/api/v2018/b2c', $arg);
 		$res = $this->assertValidResponse($res, 400);
 
 		// Wrong: Only License in argument
@@ -52,7 +52,7 @@ class API_Test extends \OpenTHC\POS\Test\Base
 				],
 			],
 		];
-		$res = $this->client->post('/api/v2018/b2c', $arg);
+		$res = $this->ghc->post('/api/v2018/b2c', $arg);
 		$res = $this->assertValidResponse($res, 500);  // Fatal Error: null value in column "contact_id" of relation "b2c_sale" violates not-null constraint
 
 		// Wrong: Only Contact in argument
@@ -71,7 +71,7 @@ class API_Test extends \OpenTHC\POS\Test\Base
 				],
 			],
 		];
-		$res = $this->client->post('/api/v2018/b2c', $arg);
+		$res = $this->ghc->post('/api/v2018/b2c', $arg);
 		$res = $this->assertValidResponse($res, 400);
 
 		// License and Contact in argument
@@ -93,7 +93,7 @@ class API_Test extends \OpenTHC\POS\Test\Base
 				],
 			],
 		];
-		$res = $this->client->post('/api/v2018/b2c', $arg);
+		$res = $this->ghc->post('/api/v2018/b2c', $arg);
 		$res = $this->assertValidResponse($res);
 
 		$b2c_sale = json_encode($res['data']);
@@ -126,7 +126,7 @@ class API_Test extends \OpenTHC\POS\Test\Base
 			]
 		];
 
-		$res = $this->client->post($url, $arg);
+		$res = $this->ghc->post($url, $arg);
 		$res = $this->assertValidResponse($res);
 
 		// var_dump($res);
@@ -153,7 +153,7 @@ class API_Test extends \OpenTHC\POS\Test\Base
 				],
 			],
 		];
-		$res = $this->client->get($url, $arg);
+		$res = $this->ghc->get($url, $arg);
 		$res = $this->assertValidResponse($res, 200, 'text/plain'); // This is the type of shit we have to deal with when we don't use our framework tools
 
 		// var_dump($res);
@@ -180,7 +180,7 @@ class API_Test extends \OpenTHC\POS\Test\Base
 				],
 			],
 		];
-		$res = $this->client->post($url, $arg);
+		$res = $this->ghc->post($url, $arg);
 		$res = $this->assertValidResponse($res);
 
 		return $b2c_sale;
@@ -206,7 +206,7 @@ class API_Test extends \OpenTHC\POS\Test\Base
 				],
 			],
 		];
-		$res = $this->client->post($url, $arg);
+		$res = $this->ghc->post($url, $arg);
 		$res = $this->assertValidResponse($res);
 
 		return $b2c_sale;
@@ -233,7 +233,7 @@ class API_Test extends \OpenTHC\POS\Test\Base
 				],
 			]
 		];
-		$res = $this->client->post($url, $arg);
+		$res = $this->ghc->post($url, $arg);
 		$res = $this->assertValidResponse($res, 409);
 
 		return $b2c_sale;
