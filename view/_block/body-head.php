@@ -2,7 +2,7 @@
 /**
  * POS Menu Zero
  *
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: GPL-3.0-only
  */
 
 if ( ! empty($this->data['menu-zero'])) {

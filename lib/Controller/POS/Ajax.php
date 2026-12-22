@@ -3,7 +3,7 @@
  * POS AJAX Handler
  * Has some legacy functional level stuff that should be cleaned up
  *
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: GPL-3.0-only
  */
 
 declare(strict_types=1);

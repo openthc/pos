@@ -1,7 +1,7 @@
 #
 # OpenTHC Print Queue Poller
 #
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-only
 #
 # @depends on SumatraPDF https://www.sumatrapdfreader.org/
 #

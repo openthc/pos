@@ -2,7 +2,7 @@
 /**
  * Pick the License
  *
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: GPL-3.0-only
  */
 
 // __exit_text($data);

@@ -2,7 +2,7 @@
 /**
  * Wraps all the Routing for the B2B Module
  *
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: GPL-3.0-only
  */
 
 namespace OpenTHC\POS\Module;

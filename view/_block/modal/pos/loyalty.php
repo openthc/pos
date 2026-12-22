@@ -2,7 +2,7 @@
 /**
  * Modal for Loyalty Program
  *
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: GPL-3.0-only
  *
  * @todo Maybe just one input box for any/all codes?
  */

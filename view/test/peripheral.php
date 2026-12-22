@@ -3,7 +3,7 @@
  * Test Routines for:
  * WebSerial, WebUSB, WebHID and ... ?
  *
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: GPL-3.0-only
  *
  * See chrome://usb-internals/
  * See chrome://device-log

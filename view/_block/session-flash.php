@@ -2,7 +2,7 @@
 /**
  * Output some Session Flash information
  *
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: GPL-3.0-only
  */
 
 use Edoceo\Radix\Session;

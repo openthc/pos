@@ -16,7 +16,7 @@
  * You should have received a copy of the GNU General Public License
  * along with OpenTHC POS.  If not, see <https://www.gnu.org/licenses/>.
  *
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: GPL-3.0-only
  */
 
 declare(strict_types=1);
