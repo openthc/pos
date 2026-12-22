@@ -68,7 +68,7 @@ class Base extends \OpenTHC\Controller\Base
 	 */
 	function auth_parse()
 	{
-		$auth = $_SERVER['HTTP_AUTHORIZATION'];
+		$auth = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
 		if ( ! preg_match('/^Bearer v2024\/([\w\-]{43})\/([\w\-]+)$/', $auth, $m)) {
 			__exit_json(array(
 				'data' => null,

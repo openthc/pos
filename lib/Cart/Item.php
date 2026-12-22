@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: MIT
  */
 
+declare(strict_types=1);
+
 namespace OpenTHC\POS\Cart;
 
 class Item

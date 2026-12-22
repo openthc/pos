@@ -5,6 +5,8 @@
  * SPDX-License-Identifier: MIT
  */
 
+declare(strict_types=1);
+
 namespace OpenTHC\POS\B2C\Sale;
 
 class Item extends \OpenTHC\SQL\Record

@@ -19,13 +19,15 @@
  * SPDX-License-Identifier: MIT
  */
 
+declare(strict_types=1);
+
 require_once(dirname(dirname(__FILE__)) . '/boot.php');
 
 // Slim Application
-$cfg = [];
-$cfg['debug'] = true;
-$app = new \OpenTHC\App($cfg);
-
+// $cfg = [];
+// $cfg['debug'] = true;
+// $app = new \OpenTHC\App($cfg);
+$app = \OpenTHC\App::factory();
 
 // Container
 $con = $app->getContainer();

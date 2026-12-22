@@ -411,7 +411,6 @@ class Commit extends \OpenTHC\Controller\Base
 		$ghc = new \GuzzleHttp\Client([
 			// 'base_uri' => 'https://v3.api.nm.trace.biotrackthc.net/',
 			'base_uri' => 'https://pipe.openthc.com/biotrack/v3.api.nm.trace.biotrackthc.net/',
-			// 'base_uri' => 'https://bunk.openthc.dev/biotrack/v2022/',
 			'http_errors' => false,
 			// 'cookie'
 			'headers' => [
