@@ -31,7 +31,7 @@ $app = \OpenTHC\App::factory();
 
 // Container
 $con = $app->getContainer();
-$con['DB'] = function($c) {
+$con->set('DB', function() {
 
 	$dbc = null;
 
@@ -41,56 +41,56 @@ $con['DB'] = function($c) {
 
 	return $dbc;
 
-};
+});
 
 
 // Redis Connection
-$con['Redis'] = function($c) {
+$con->set('Redis', function() {
 	$x = \OpenTHC\Config::get('redis/hostname');
 	$r = new \Redis();
 	$r->connect($x);
 	return $r;
-};
+});
 
 
 // Get Current Company Object
-$con['Company'] = function($c0) {
+$con->set('Company', function() {
 
 	static $C;
 
 	if (empty($C)) {
 
-		$dbc = $c0->DB;
+		$dbc = $this->get('DB');
 		$C = new \OpenTHC\Company($dbc, $_SESSION['Company']);
 
 	}
 
 	return $C;
 
-};
+});
 
 
 // API
-$app->group('/api/v2018', function() {
+$app->group('/api/v2018', function($g) {
 
-	$this->get('', 'OpenTHC\POS\Controller\API\Main');
+	$g->get('', 'OpenTHC\POS\Controller\API\Main');
 
-	$this->get('/print/queue', 'OpenTHC\POS\Controller\API\PrintQueue');
+	$g->get('/print/queue', 'OpenTHC\POS\Controller\API\PrintQueue');
 
 	// Create Sale
-	$this->post('/b2c', 'OpenTHC\POS\Controller\API\B2C');
+	$g->post('/b2c', 'OpenTHC\POS\Controller\API\B2C');
 
-	$this->get('/b2c/receipt/preview', 'OpenTHC\POS\Controller\API\B2C\Receipt:preview');
-	$this->post('/b2c/receipt/preview', 'OpenTHC\POS\Controller\API\B2C\Receipt:preview');
+	$g->get('/b2c/receipt/preview', 'OpenTHC\POS\Controller\API\B2C\Receipt:preview');
+	$g->post('/b2c/receipt/preview', 'OpenTHC\POS\Controller\API\B2C\Receipt:preview');
 
-	$this->get('/b2c/{id}', 'OpenTHC\POS\Controller\API\B2C\Single');
+	$g->get('/b2c/{id}', 'OpenTHC\POS\Controller\API\B2C\Single');
 
-	$this->post('/b2c/{id}', 'OpenTHC\POS\Controller\API\B2C\Single:post');
-	$this->post('/b2c/{id}/item', 'OpenTHC\POS\Controller\API\B2C\Item');
+	$g->post('/b2c/{id}', 'OpenTHC\POS\Controller\API\B2C\Single:post');
+	$g->post('/b2c/{id}/item', 'OpenTHC\POS\Controller\API\B2C\Item');
 
-	$this->post('/b2c/{id}/verify', 'OpenTHC\POS\Controller\API\B2C\Single:verify');
+	$g->post('/b2c/{id}/verify', 'OpenTHC\POS\Controller\API\B2C\Single:verify');
 	// $a->post('/b2c/{id}/payment', 'OpenTHC\POS\Controller\API\B2C\Single:post');
-	$this->post('/b2c/{id}/commit', 'OpenTHC\POS\Controller\API\B2C\Single:commit');
+	$g->post('/b2c/{id}/commit', 'OpenTHC\POS\Controller\API\B2C\Single:commit');
 });
 
 
@@ -108,31 +108,105 @@ $app->post('/config', 'OpenTHC\POS\Controller\Config:post')
 	->add('OpenTHC\Middleware\Session');
 
 // POS / Register
-$app->group('/pos', 'OpenTHC\POS\Module\POS')
+$app->group('/pos', function($g) {
+	$g->get('', 'OpenTHC\POS\Controller\POS\Main');
+	$g->post('', 'OpenTHC\POS\Controller\POS\Main:post');
+
+	$g->get('/fast', 'OpenTHC\POS\Controller\POS\Fast');
+	$g->get('/open', function($REQ, $RES, $gRG) {
+		// unset($_SESSION['pos-terminal-contact']);
+		unset($_SESSION['Cart']);
+		return $RES->withRedirect('/pos');
+	});
+
+	$g->map([ 'GET', 'POST', 'DELETE' ], '/ajax', 'OpenTHC\POS\Controller\POS\Ajax');
+
+	$g->get('/cart/open', 'OpenTHC\POS\Controller\POS\Cart\Open');
+	$g->post('/cart/ajax', 'OpenTHC\POS\Controller\POS\Cart\Ajax');
+	$g->post('/cart/drop', 'OpenTHC\POS\Controller\POS\Cart\Drop');
+	$g->post('/cart/save', 'OpenTHC\POS\Controller\POS\Cart\Save');
+	$g->post('/cart/print-pick-ticket', 'OpenTHC\POS\Controller\POS\Cart\PickTicket');
+
+	$g->post('/checkout/commit', 'OpenTHC\POS\Controller\POS\Checkout\Commit');
+	$g->get('/checkout/done', 'OpenTHC\POS\Controller\POS\Checkout\Done');
+
+	$g->get('/checkout/open', 'OpenTHC\POS\Controller\POS\Checkout\Open');
+	$g->post('/checkout/open', 'OpenTHC\POS\Controller\POS\Checkout\Open:post');
+
+	$g->map([ 'GET', 'POST' ], '/checkout/receipt', 'OpenTHC\POS\Controller\POS\Checkout\Receipt');
+
+
+	$g->get('/delivery', 'OpenTHC\POS\Controller\POS\Delivery');
+	$g->map([ 'GET', 'POST' ], '/delivery/ajax', 'OpenTHC\POS\Controller\POS\Delivery:ajax');
+
+	$g->get('/online', 'OpenTHC\POS\Controller\POS\Online');
+
+	$g->get('/shut', 'OpenTHC\POS\Controller\POS\Shut');
+})
 	->add('OpenTHC\POS\Middleware\Auth')
 	->add('OpenTHC\Middleware\Session');
 
 
 // CRM / Loyalty
-$app->group('/crm', 'OpenTHC\POS\Module\CRM')
+$app->group('/crm', function($g) {
+	$g->get('', 'OpenTHC\POS\Controller\CRM\Main');
+	$g->get('/contact', 'OpenTHC\POS\Controller\CRM\Contact');
+	$g->post('/contact', 'OpenTHC\POS\Controller\CRM\Contact:save');
+	$g->get('/message', 'OpenTHC\POS\Controller\CRM\Message');
+	$g->get('/message/sms', 'OpenTHC\POS\Controller\CRM\Message:sms');
+	$g->get('/message/email', 'OpenTHC\POS\Controller\CRM\Message:email');
+	$g->get('/ajax', 'OpenTHC\POS\Controller\CRM\Ajax');
+
+})
 	->add('OpenTHC\POS\Middleware\Auth')
 	->add('OpenTHC\Middleware\Session');
 
 
 // B2B Operations
-$app->group('/report', 'OpenTHC\POS\Module\Report')
+$app->group('/report', function($g) {
+	$g->get('', 'OpenTHC\POS\Controller\Report\Main');
+	$g->get('/b2c/recent', 'OpenTHC\POS\Controller\Report\Main:recent');
+	// , function($REQ, $RES, $ARG) {
+	// 	return $this->view->render($RES, 'page/report/b2c/recent.html', []);
+	// });
+	$g->map(['GET', 'POST'], '/ajax', 'OpenTHC\POS\Controller\Report\Ajax');
+	$g->get('/ajax/revenue-daily', function($REQ, $RES, $ARG) {
+		require_once(APP_ROOT . '/lib/Controller/Report/Ajax.php');
+	});
+	$g->get('/ajax/revenue-product-type', function($REQ, $RES, $ARG) {
+		require_once(APP_ROOT . '/lib/Controller/Report/revenue-product-type.php');
+	});
+
+})
 	->add('OpenTHC\POS\Middleware\Auth')
 	->add('OpenTHC\Middleware\Session');
 
 
 // Onsite & Online menus
-$app->group('/menu', 'OpenTHC\POS\Module\Menu')
+$app->group('/menu', function($g) {
+	$g->get('', 'OpenTHC\POS\Controller\Menu\Main');
+	$g->get('/online', 'OpenTHC\POS\Controller\Menu\Online');
+	$g->get('/onsite', 'OpenTHC\POS\Controller\Menu\Onsite');
+})
 	->add('OpenTHC\POS\Middleware\Auth')
 	->add('OpenTHC\Middleware\Session');
 
 
 // External Shop
-$app->group('/shop', 'OpenTHC\POS\Module\Shop')
+$app->group('/shop', function($g) {
+	$g->get('', 'OpenTHC\POS\Controller\Shop\Main');
+
+	$g->get('/cart', 'OpenTHC\POS\Controller\Shop\Cart');
+	$g->post('/cart', 'OpenTHC\POS\Controller\Shop\Cart:post');
+
+	$g->get('/checkout', 'OpenTHC\POS\Controller\Shop\Checkout');
+	$g->post('/checkout', 'OpenTHC\POS\Controller\Shop\Checkout:post');
+
+	$g->get('/checkout/done', 'OpenTHC\POS\Controller\Shop\Checkout:done');
+
+	$g->get('/example', 'OpenTHC\POS\Controller\Shop\Example');
+
+})
 	->add('OpenTHC\Middleware\Session');
 
 
@@ -150,15 +224,15 @@ $app->get('/test/peripheral', 'OpenTHC\POS\Controller\Test:peripheral');
 
 
 // Authentication
-$app->group('/auth', function() {
-	$this->get('', 'OpenTHC\POS\Controller\Auth\oAuth2\Open');
-	$this->get('/open', 'OpenTHC\POS\Controller\Auth\oAuth2\Open');
-	$this->get('/back', 'OpenTHC\POS\Controller\Auth\oAuth2\Back');
-	$this->get('/init', 'OpenTHC\POS\Controller\Auth\Init');
-	$this->get('/pick/license', 'OpenTHC\POS\Controller\Auth\Pick:license');
-	$this->post('/pick/license', 'OpenTHC\POS\Controller\Auth\Pick:license_post');
-	$this->get('/ping', 'OpenTHC\Controller\Auth\Ping');
-	$this->get('/shut', 'OpenTHC\POS\Controller\Auth\Shut');
+$app->group('/auth', function($g) {
+	$g->get('', 'OpenTHC\POS\Controller\Auth\oAuth2\Open');
+	$g->get('/open', 'OpenTHC\POS\Controller\Auth\oAuth2\Open');
+	$g->get('/back', 'OpenTHC\POS\Controller\Auth\oAuth2\Back');
+	$g->get('/init', 'OpenTHC\POS\Controller\Auth\Init');
+	$g->get('/pick/license', 'OpenTHC\POS\Controller\Auth\Pick:license');
+	$g->post('/pick/license', 'OpenTHC\POS\Controller\Auth\Pick:license_post');
+	$g->get('/ping', 'OpenTHC\Controller\Auth\Ping');
+	$g->get('/shut', 'OpenTHC\POS\Controller\Auth\Shut');
 })
 	->add('OpenTHC\Middleware\Session');
 
@@ -169,7 +243,38 @@ $app->map(['GET','POST'], '/intent', 'OpenTHC\POS\Controller\Intent')
 
 
 // Webhooks
-$app->group('/webhook', 'OpenTHC\POS\Module\Webhook');
+$app->group('/webhook', function($g) {
+	$g->get('', 'OpenTHC\POS\Controller\Webhook\Main');
+
+	$g->post('/weedmaps/order', function($REQ, $RES, $ARG) {
+
+		$file = sprintf('%s/var/weedmaps-order-%s.txt', APP_ROOT, ULID::create());
+		$json = file_get_contents('php://input');
+		file_put_contents($file, json_encode([
+			'_GET' => $_GET,
+			'_POST' => $_POST,
+			'_ENV' => $_ENV,
+			'_BODY' => $json
+		]));
+
+		$data = json_decode($json, true);
+		switch ($data['status']) {
+		case 'DRAFT':
+			__exit_json($data);
+			break;
+		case 'PENDING':
+			__exit_json($data);
+			break;
+		}
+
+		__exit_json([
+			'data' => null,
+			'meta' => [ 'note' => 'Request Not Handled' ]
+		], 400);
+
+	});
+
+});
 
 
 // Execute
