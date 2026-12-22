@@ -72,7 +72,8 @@ class Receipt extends \OpenTHC\Controller\Base
 		switch ($this->Mode) {
 		case 'print-select':
 			//require_once(APP_ROOT . '/view/pos/print-select.php');
-			return $RES->write( $this->render('pos/checkout/receipt-select.php', $data) );
+			$RES->getBody()->write( $this->render('pos/checkout/receipt-select.php', $data) );
+			return $RES;
 		}
 
 		$dbc = $this->_container->DB;
@@ -89,7 +90,8 @@ class Receipt extends \OpenTHC\Controller\Base
 		$data['send-via-email'] = $Company->getOption(sprintf('/%s/receipt/email', $License['id']));
 		$data['send-via-phone'] = $Company->getOption(sprintf('/%s/receipt/phone', $License['id']));
 
-		return $RES->write( $this->render('pos/checkout/receipt.php', $data) );
+		$RES->getBody()->write( $this->render('pos/checkout/receipt.php', $data) );
+		return $RES;
 
 	}
 

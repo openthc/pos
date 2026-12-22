@@ -57,7 +57,8 @@ SQL;
 
 		$data['map_api_key_js'] = \OpenTHC\Config::get('google/map_api_key_js');
 
-		return $RES->write( $this->render('pos/delivery.php', $data) );
+		$RES->getBody()->write( $this->render('pos/delivery.php', $data) );
+		return $RES;
 	}
 
 	/**

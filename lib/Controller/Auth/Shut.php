@@ -21,7 +21,8 @@ class Shut extends \OpenTHC\Controller\Auth\Shut
 		$data['body'] = '<p>Your session has been closed</p><p>';
 		$data['foot'] = '<a class="btn btn-outline-secondary" href="/auth/open">Sign In Again</a>';
 
-		return $RES->write( $this->render('done.php', $data) );
+		$RES->getBody()->write( $this->render('done.php', $data) );
+		return $RES;
 
 	}
 

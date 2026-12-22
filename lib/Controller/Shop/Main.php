@@ -26,7 +26,8 @@ class Main extends \OpenTHC\Controller\Base
 		$data['product_list'] = $this->load_inventory($dbc_user);
 
 		$html = $this->render('shop/example.php', $data);
-		return $RES->write($html);
+		$RES->getBody()->write($html);
+		return $RES;
 	}
 
 	/**

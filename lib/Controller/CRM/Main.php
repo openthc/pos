@@ -15,7 +15,8 @@ class Main extends \OpenTHC\Controller\Base
 			'Page' => array('title' => 'CRM'),
 		);
 
-		return $RES->write( $this->render('crm/main.php', $data) );
+		$RES->getBody()->write( $this->render('crm/main.php', $data) );
+		return $RES;
 
 	}
 

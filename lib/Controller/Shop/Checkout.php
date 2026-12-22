@@ -24,7 +24,8 @@ class Checkout extends \OpenTHC\Controller\Base
 
 		$html = $this->render('shop/checkout.php', $data);
 
-		return $RES->write($html);
+		$RES->getBody()->write($html);
+		return $RES;
 	}
 
 	/**
@@ -50,7 +51,8 @@ class Checkout extends \OpenTHC\Controller\Base
 
 		$html = $this->render('shop/checkout-done.php', $data);
 
-		return $RES->write($html);
+		$RES->getBody()->write($html);
+		return $RES;
 
 	}
 

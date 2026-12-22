@@ -57,7 +57,8 @@ class Config extends \OpenTHC\Controller\Base
 		$data['pick-ticket-queue-id'] = $val['queue-id'];
 		$data['pick-ticket-printer-name'] = $val['printer-name'];
 
-		return $RES->write( $this->render('config/main.php', $data) );
+		$RES->getBody()->write( $this->render('config/main.php', $data) );
+		return $RES;
 	}
 
 	function post($REQ, $RES, $ARG)

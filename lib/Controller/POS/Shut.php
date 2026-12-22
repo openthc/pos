@@ -31,7 +31,8 @@ class Shut extends \OpenTHC\Controller\Base
 			'title' => 'POS / Terminal / Shut',
 		];
 
-		return $RES->write( $this->render('pos/terminal/shut.php', $data) );
+		$RES->getBody()->write( $this->render('pos/terminal/shut.php', $data) );
+		return $RES;
 
 	}
 }

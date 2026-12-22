@@ -21,7 +21,8 @@ class Main extends \OpenTHC\Controller\Base
 			return $RES->withRedirect('/auth/pick/license');
 		}
 
-		return $RES->write( $this->render('dashboard.php', $data) );
+		$RES->getBody()->write( $this->render('dashboard.php', $data) );
+		return $RES;
 
 	}
 

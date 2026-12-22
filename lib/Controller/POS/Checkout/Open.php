@@ -25,7 +25,8 @@ class Open extends \OpenTHC\Controller\Base
 			'Page' => array('title' => 'POS / Checkout / Open')
 		);
 
-		return $RES->write( $this->render('pos/checkout/done.php', $data) );
+		$RES->getBody()->write( $this->render('pos/checkout/done.php', $data) );
+		return $RES;
 	}
 
 	/**

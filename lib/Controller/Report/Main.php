@@ -20,7 +20,8 @@ class Main extends \OpenTHC\Controller\Base
 
 		$html = $this->render('report/main.php', $data);
 
-		return $RES->write($html);
+		$RES->getBody()->write($html);
+		return $RES;
 
 	}
 
@@ -41,7 +42,8 @@ class Main extends \OpenTHC\Controller\Base
 
 		$html = $this->render('report/recent.php', $data);
 
-		return $RES->write($html);
+		$RES->getBody()->write($html);
+		return $RES;
 
 	}
 

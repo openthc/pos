@@ -45,7 +45,8 @@ class Cart extends \OpenTHC\Controller\Base
 
 		$html = $this->render('shop/cart.php', $data);
 
-		return $RES->write($html);
+		$RES->getBody()->write($html);
+		return $RES;
 
 	}
 

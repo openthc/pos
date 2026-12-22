@@ -35,7 +35,8 @@ class Pick extends \OpenTHC\Controller\Base
 		// No Menu!
 		$data['menu-zero'] = 'mini';
 
-		return $RES->write( $this->render('/auth/pick-license.php', $data) );
+		$RES->getBody()->write( $this->render('/auth/pick-license.php', $data) );
+		return $RES;
 	}
 
 	/**

@@ -39,6 +39,7 @@ class Test extends \OpenTHC\Controller\Base
 		$data = [];
 		$data['Page']['title'] = 'Test / Peripheral';
 
-		return $RES->write( $this->render('test/peripheral.php', $data) );
+		$RES->getBody()->write( $this->render('test/peripheral.php', $data) );
+		return $RES;
 	}
 }

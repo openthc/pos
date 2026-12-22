@@ -28,6 +28,7 @@ class Online extends \OpenTHC\Controller\Base
 
 		$data['b2c_sale_hold'] = $dbc->fetchAll("SELECT * FROM b2c_sale_hold WHERE type = 'online'");
 
-		return $RES->write( $this->render('pos/online.php', $data) );
+		$RES->getBody()->write( $this->render('pos/online.php', $data) );
+		return $RES;
 	}
 }

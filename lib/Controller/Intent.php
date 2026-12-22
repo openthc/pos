@@ -23,11 +23,13 @@ class Intent extends \OpenTHC\Controller\Base
 				return $this->delivery_auth($RES);
 				break;
 			case 'vendor-view':
-				return $RES->write( $this->render('intent/vendor-view.php', $data) );
+				$RES->getBody()->write( $this->render('intent/vendor-view.php', $data) );
+				return $RES;
 				break;
 		}
 
-		return $RES->write( $this->render('intent/main.php', $data) );
+		$RES->getBody()->write( $this->render('intent/main.php', $data) );
+		return $RES;
 
 	}
 
@@ -41,7 +43,8 @@ class Intent extends \OpenTHC\Controller\Base
 		// $sso_link = sprintf('/auth/open?r=/')
 
 		// if (empty($_POST['contact-email'])) {
-		// 	return $RES->write( $this->render('intent/delivery-auth-contact.php', $data) );
+		// 	$RES->getBody()->write( $this->render('intent/delivery-auth-contact.php', $data) );
+		//	return $RES;
 		// }
 
 		if ('auth-code' == $_POST['a']) {
@@ -94,7 +97,8 @@ class Intent extends \OpenTHC\Controller\Base
 
 		}
 
-		return $RES->write( $this->render('intent/delivery-auth.php', $data) );
+		$RES->getBody()->write( $this->render('intent/delivery-auth.php', $data) );
+		return $RES;
 
 	}
 }

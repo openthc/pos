@@ -57,7 +57,8 @@ class Main extends \OpenTHC\Controller\Base
 			SQL;
 			$data['seller_contact_list'] = $dbc->fetchAll($sql);
 
-			return $RES->write( $this->render('pos/open.php', $data) );
+			$RES->getBody()->write( $this->render('pos/open.php', $data) );
+			return $RES;
 
 		}
 
@@ -71,14 +72,17 @@ class Main extends \OpenTHC\Controller\Base
 		$data['cart'] = $Cart;
 
 		if (empty($Cart->Contact)) {
-			return $RES->write( $this->render('pos/contact-select.php', $data) );
+			$RES->getBody()->write( $this->render('pos/contact-select.php', $data) );
+			return $RES;
 		}
 
 		if ($Cart->Contact->stat != Contact::STAT_LIVE) {
-			return $RES->write( $this->render('pos/contact-verify.php', $data) );
+			$RES->getBody()->write( $this->render('pos/contact-verify.php', $data) );
+			return $RES;
 		}
 
-		return $RES->write( $this->render('pos/terminal/main.php', $data) );
+		$RES->getBody()->write( $this->render('pos/terminal/main.php', $data) );
+		return $RES;
 
 	}
 

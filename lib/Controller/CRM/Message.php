@@ -13,7 +13,8 @@ class Message extends \OpenTHC\Controller\Base
 			'Page' => array('title' => 'CRM :: Messaging'),
 		);
 
-		return $RES->write( $this->render('crm/message.php', $data) );
+		$RES->getBody()->write( $this->render('crm/message.php', $data) );
+		return $RES;
 
 	}
 
@@ -23,7 +24,8 @@ class Message extends \OpenTHC\Controller\Base
 			'Page' => array('title' => 'CRM :: Messaging :: Compose Email'),
 		);
 
-		return $RES->write( $this->render('crm/message-compose-email.php', $data) );
+		$RES->getBody()->write( $this->render('crm/message-compose-email.php', $data) );
+		return $RES;
 
 	}
 
@@ -33,7 +35,8 @@ class Message extends \OpenTHC\Controller\Base
 			'Page' => array('title' => 'CRM :: Messaging :: Compose SMS'),
 		);
 
-		return $RES->write( $this->render('crm/message-compose-sms.php', $data) );
+		$RES->getBody()->write( $this->render('crm/message-compose-sms.php', $data) );
+		return $RES;
 
 	}
 
