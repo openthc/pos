@@ -6,6 +6,8 @@
  * SPDX-License-Identifier: MIT
  */
 
+declare(strict_types=1);
+
 namespace OpenTHC\POS\PDF\Base;
 
 class Receipt extends \OpenTHC\POS\PDF\Base

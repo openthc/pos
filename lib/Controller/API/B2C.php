@@ -6,6 +6,8 @@
  *
  */
 
+declare(strict_types=1);
+
 namespace OpenTHC\POS\Controller\API;
 
 class B2C extends \OpenTHC\POS\Controller\API\Base

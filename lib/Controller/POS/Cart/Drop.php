@@ -5,6 +5,8 @@
  * SPDX-License-Identifier: MIT
  */
 
+declare(strict_types=1);
+
 namespace OpenTHC\POS\Controller\POS\Cart;
 
 class Drop extends \OpenTHC\Controller\Base

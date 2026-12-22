@@ -6,6 +6,8 @@
  *
  */
 
+declare(strict_types=1);
+
 namespace OpenTHC\POS\Controller\API;
 
 class Base extends \OpenTHC\Controller\Base

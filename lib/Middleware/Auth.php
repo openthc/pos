@@ -5,9 +5,11 @@
  * SPDX-License-Identifier: MIT
  */
 
+declare(strict_types=1);
+
 namespace OpenTHC\POS\Middleware;
 
-class Auth extends \OpenTHC\Middleware\Base
+class Auth
 {
 	function __invoke($REQ, $RES, $NMW)
 	{

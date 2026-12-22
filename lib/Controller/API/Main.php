@@ -5,6 +5,8 @@
  * SPDX-License-Identifier: MIT
  */
 
+declare(strict_types=1);
+
 namespace OpenTHC\POS\Controller\API;
 
 class Main extends \OpenTHC\POS\Controller\API\Base

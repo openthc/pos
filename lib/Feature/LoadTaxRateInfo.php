@@ -3,6 +3,8 @@
  * Tax Rate Loader Helper
  */
 
+declare(strict_types=1);
+
 namespace OpenTHC\POS\Feature;
 
 trait LoadTaxRateInfo

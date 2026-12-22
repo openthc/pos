@@ -5,6 +5,8 @@
  * SPDX-License-Identifier: MIT
  */
 
+declare(strict_types=1);
+
 namespace OpenTHC\POS\Controller;
 
 class Contact extends \OpenTHC\Controller\Base

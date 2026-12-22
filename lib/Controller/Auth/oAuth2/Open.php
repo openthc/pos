@@ -5,6 +5,8 @@
  * SPDX-License-Identifier: MIT
  */
 
+declare(strict_types=1);
+
 namespace OpenTHC\POS\Controller\Auth\oAuth2;
 
 class Open extends \OpenTHC\Controller\Auth\oAuth2

@@ -4,6 +4,8 @@
  * OpenTHC Docker Service Init
  */
 
+declare(strict_types=1);
+
 _init_config();
 
 // Bootstrap OpenTHC Service

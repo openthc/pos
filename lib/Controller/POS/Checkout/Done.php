@@ -5,6 +5,8 @@
  * SPDX-License-Identifier: MIT
  */
 
+declare(strict_types=1);
+
 namespace OpenTHC\POS\Controller\POS\Checkout;
 
 class Done extends \OpenTHC\Controller\Base

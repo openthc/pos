@@ -9,6 +9,8 @@
  * @see http://stackoverflow.com/questions/18523826/printer-settings-with-google-cloud-print
  */
 
+declare(strict_types=1);
+
 namespace OpenTHC\POS\Controller\POS\Cart;
 
 use Edoceo\Radix\Session;

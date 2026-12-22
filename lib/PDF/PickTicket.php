@@ -6,6 +6,8 @@
  * SPDX-License-Identifier: MIT
  */
 
+declare(strict_types=1);
+
 namespace OpenTHC\POS\PDF;
 
 class PickTicket extends \OpenTHC\POS\PDF\Base\Receipt
